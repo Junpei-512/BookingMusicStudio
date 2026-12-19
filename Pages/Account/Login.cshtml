@@ -1,0 +1,17 @@
+@page
+@model BookingMusicStudio.Pages.Account.LoginModel
+@{
+    ViewData["Title"] = "ログイン";
+}
+<div class="page-heading"><p class="eyebrow">WELCOME BACK</p><h1>ログイン</h1><p>会員情報を入力してください。</p></div>
+<div class="form-card auth-card">
+    <form method="post">
+        <input type="hidden" asp-for="ReturnUrl" />
+        <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+        <label class="field"><span>メールアドレス</span><input asp-for="Input.Email" autocomplete="email" /><span asp-validation-for="Input.Email"></span></label>
+        <label class="field"><span>パスワード</span><input asp-for="Input.Password" autocomplete="current-password" /><span asp-validation-for="Input.Password"></span></label>
+        <label class="check-field"><input asp-for="Input.RememberMe" /><span>ログイン状態を保持する</span></label>
+        <div class="form-actions"><button type="submit" class="btn btn-primary">ログイン</button></div>
+    </form>
+    <p class="auth-footnote">まだ会員でない方は <a asp-page="/Account/Register">会員登録</a> へ</p>
+</div>

@@ -1,0 +1,70 @@
+@page "{id:int}"
+@model BookingMusicStudio.Pages.Reservations.EditModel
+@{
+    ViewData["Title"] = "予約の変更";
+}
+
+<div class="page-heading">
+    <p class="eyebrow">EDIT YOUR BOOKING</p>
+    <h1>予約の変更</h1>
+    <p>利用開始5分前まで変更できます。予約番号 @Model.Reservation?.ReservationNo</p>
+</div>
+<div class="form-card">
+    <form method="post">
+        <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+        <div class="form-grid">
+            <label class="field"><span>利用日</span><input asp-for="Input.Date" type="date" min="@Model.Today.ToString("yyyy-MM-dd")" max="@Model.LastDay.ToString("yyyy-MM-dd")" /><span asp-validation-for="Input.Date"></span></label>
+            <label class="field"><span>スタジオ</span><select asp-for="Input.StudioId" id="studio-select"><option value="">選択してください</option>@foreach (var studio in Model.Studios){<option value="@studio.Id" data-capacity="@studio.Capacity" data-piano="@studio.HasGrandPiano.ToString().ToLowerInvariant()">@studio.Name（最大 @studio.Capacity 名）</option>}</select></label>
+            <label class="field"><span>開始時刻</span><select asp-for="Input.StartTime" id="start-time-select">@foreach (var slot in Model.StartTimes){<option value="@slot">@slot</option>}</select></label>
+            <label class="field"><span>利用時間</span><select asp-for="Input.DurationMinutes" id="duration-select"><option value="30">30分</option><option value="60">60分</option><option value="90">90分</option><option value="120">120分</option></select></label>
+            <label class="field"><span>利用人数</span><select asp-for="Input.Headcount" id="headcount-select">@for (var count = 1; count <= 10; count++){<option value="@count">@count 名</option>}</select></label>
+            <label class="field piano-field" id="piano-field"><span>グランドピアノ</span><select asp-for="Input.UseGrandPiano"><option value="false">使用しない</option><option value="true">使用する</option></select></label>
+        </div>
+        <h2 class="form-subheading">貸出備品</h2>
+        <div class="equipment-grid">
+            @foreach (var equipment in Model.Equipments)
+            {
+                var quantity = Model.Input.EquipmentQuantities.GetValueOrDefault(equipment.Id);
+                <label class="field"><span>@equipment.Name <small>在庫 @equipment.StockQuantity · 1予約最大 @equipment.MaxPerReservation</small></span><input type="number" name="Input.EquipmentQuantities[@equipment.Id]" min="0" max="@equipment.MaxPerReservation" value="@quantity" /></label>
+            }
+        </div>
+        <p class="muted-copy">現在の料金: @Model.Reservation?.TotalAmount.ToString("N0") 円（変更後の料金は変更内容に応じて再計算されます）</p>
+        <div class="form-actions"><a class="btn btn-outline-primary" asp-page="/MyReservations">戻る</a><button type="submit" class="btn btn-primary">変更を保存</button></div>
+    </form>
+</div>
+
+@section Scripts {
+<script>
+(() => {
+    const studio = document.getElementById("studio-select");
+    const headcount = document.getElementById("headcount-select");
+    const piano = document.getElementById("piano-field");
+    const startTime = document.getElementById("start-time-select");
+    const duration = document.getElementById("duration-select");
+    const updateDuration = () => {
+        const [hour, minute] = startTime.value.split(":").map(Number);
+        const startMinutes = hour * 60 + minute;
+        const closingMinutes = 23 * 60;
+        for (const option of duration.options) {
+            option.hidden = startMinutes + Number(option.value) > closingMinutes;
+        }
+        if (duration.selectedOptions[0]?.hidden) {
+            duration.value = [...duration.options].find(option => !option.hidden)?.value || "30";
+        }
+    };
+    const update = () => {
+        const selected = studio.options[studio.selectedIndex];
+        const capacity = Number(selected?.dataset.capacity || 10);
+        for (const option of headcount.options) option.hidden = Number(option.value) > capacity;
+        if (Number(headcount.value) > capacity) headcount.value = "1";
+        const pianoAvailable = selected?.dataset.piano === "true";
+        piano.hidden = !pianoAvailable;
+        if (!pianoAvailable) piano.querySelector("select").value = "false";
+    };
+    startTime.addEventListener("change", updateDuration);
+    studio.addEventListener("change", update);
+    updateDuration();
+    update();
+})();
+</script>
+}

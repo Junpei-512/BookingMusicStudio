@@ -1,0 +1,18 @@
+@page
+@model BookingMusicStudio.Pages.Account.RegisterModel
+@{
+    ViewData["Title"] = "会員登録";
+}
+<div class="page-heading"><p class="eyebrow">JOIN US</p><h1>会員登録</h1><p>アカウントを作成して、スタジオを予約しましょう。</p></div>
+<div class="form-card auth-card">
+    <form method="post">
+        <input type="hidden" asp-for="ReturnUrl" />
+        <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+        <label class="field"><span>お名前</span><input asp-for="Input.FullName" autocomplete="name" maxlength="50" /><span asp-validation-for="Input.FullName"></span></label>
+        <label class="field"><span>メールアドレス</span><input asp-for="Input.Email" autocomplete="email" /><span asp-validation-for="Input.Email"></span></label>
+        <label class="field"><span>電話番号</span><input asp-for="Input.PhoneNumber" autocomplete="tel" /><span asp-validation-for="Input.PhoneNumber"></span></label>
+        <label class="field"><span>パスワード（8文字以上、英大文字・小文字・数字を含む）</span><input asp-for="Input.Password" autocomplete="new-password" /><span asp-validation-for="Input.Password"></span></label>
+        <label class="field"><span>パスワード（確認）</span><input asp-for="Input.ConfirmPassword" autocomplete="new-password" /><span asp-validation-for="Input.ConfirmPassword"></span></label>
+        <div class="form-actions"><button type="submit" class="btn btn-primary">登録する</button></div>
+    </form>
+</div>

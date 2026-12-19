@@ -1,0 +1,19 @@
+@page "{id:int}"
+@model BookingMusicStudio.Pages.Reservations.CompleteModel
+@{
+    ViewData["Title"] = "予約完了";
+}
+<section class="complete-card">
+    <div class="complete-mark" aria-hidden="true">✓</div>
+    <p class="eyebrow">BOOKING CONFIRMED</p>
+    <h1>ご予約を受け付けました</h1>
+    <p class="reservation-number">予約番号 <strong>@Model.Reservation!.ReservationNo</strong></p>
+    <div class="complete-details">
+        <div><span>スタジオ</span><strong>@Model.Reservation.Studio.Name</strong></div>
+        <div><span>日時</span><strong>@Model.LocalStart – @Model.LocalEnd</strong></div>
+        <div><span>ご利用人数</span><strong>@Model.Reservation.Headcount 名</strong></div>
+        <div><span>お支払い</span><strong>利用後に受付で精算</strong></div>
+    </div>
+    <p class="muted-copy">予約開始15分前から、マイ予約画面でチェックインできます。</p>
+    <div class="form-actions"><a class="btn btn-outline-primary" asp-page="/Index">トップへ</a><a class="btn btn-primary" asp-page="/MyReservations">マイ予約を見る</a></div>
+</section>

@@ -1,0 +1,30 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using BookingMusicStudio.Domain
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+@{
+    var displayName = (await UserManager.GetUserAsync(User))?.FullName ?? User.Identity?.Name;
+}
+
+<ul class="navbar-nav">
+@if (SignInManager.IsSignedIn(User))
+{
+    <li class="nav-item">
+        <a class="nav-link" asp-area="Identity" asp-page="/Account/Manage/Index" title="会員情報">ようこそ、@displayName さん</a>
+    </li>
+    <li class="nav-item">
+        <form method="post" class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Page("/Index", new { area = "" })">
+            <button type="submit" class="nav-link btn btn-link">ログアウト</button>
+        </form>
+    </li>
+}
+else
+{
+    <li class="nav-item">
+        <a class="nav-link" asp-page="/Account/Register">会員登録</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" asp-page="/Account/Login">ログイン</a>
+    </li>
+}
+</ul>

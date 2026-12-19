@@ -1,0 +1,29 @@
+@page
+@model BookingMusicStudio.Pages.NotificationsModel
+@{
+    ViewData["Title"] = "お知らせ";
+}
+<div class="page-heading">
+    <p class="eyebrow">NOTIFICATIONS</p>
+    <h1>お知らせ</h1>
+    <p>予約に関する大切なお知らせを確認できます。</p>
+</div>
+@if (Model.Items.Count == 0)
+{
+    <div class="empty-card"><span class="feature-icon">♪</span><h2>新しいお知らせはありません</h2></div>
+}
+else
+{
+    <div class="notification-list">
+    @foreach (var item in Model.Items)
+    {
+        <article class="notification-card @(item.IsRead ? "" : "unread")">
+            <div><h2>@item.Title</h2><p>@item.Body</p><time datetime="@item.CreatedAt.ToString("O")">@item.LocalDate</time></div>
+            @if (!item.IsRead)
+            {
+                <form method="post" asp-page-handler="Read"><input type="hidden" name="id" value="@item.Id" /><button class="btn btn-outline-primary" type="submit">既読にする</button></form>
+            }
+        </article>
+    }
+    </div>
+}

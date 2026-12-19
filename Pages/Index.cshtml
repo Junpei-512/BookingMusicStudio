@@ -1,0 +1,41 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "音楽スタジオ予約";
+}
+
+<section class="hero-card">
+    <div class="hero-copy">
+        <p class="eyebrow">MUSIC STUDIO BOOKING</p>
+        <h1>音を楽しむ時間を、<br />いつでも予約。</h1>
+        <p class="lead">10室のスタジオから、練習にぴったりの場所を見つけましょう。</p>
+        <a class="btn btn-primary btn-lg" asp-page="/Reservations/Search">空き状況を探す <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+        <span class="music-note note-one">♪</span>
+        <span class="music-note note-two">♫</span>
+        <span class="music-note note-three">♬</span>
+        <div class="sound-disc"></div>
+    </div>
+</section>
+
+<section class="content-section">
+    <div class="section-heading">
+        <div><p class="eyebrow">PICK YOUR ROOM</p><h2>目的に合わせて選べる10室</h2></div>
+        <a asp-page="/Reservations/Search">空きを確認する <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="feature-grid">
+        <article class="feature-card"><span class="feature-icon">♩</span><h3>少人数の練習に</h3><p>1〜3番は最大3名。集中できるコンパクトな空間です。</p></article>
+        <article class="feature-card"><span class="feature-icon">♫</span><h3>バンド練習に</h3><p>4〜6番は最大5名。譜面台やマイクも一緒に予約できます。</p></article>
+        <article class="feature-card"><span class="feature-icon">♬</span><h3>グランドピアノ常設</h3><p>3番・7番はピアノを備え、利用人数に合わせて選べます。</p></article>
+    </div>
+</section>
+
+@if (Model.NextReservation is not null)
+{
+    <section class="next-reservation">
+        <div><p class="eyebrow">YOUR NEXT SESSION</p><h2>次回のご予約</h2>
+        <p><strong>@Model.NextReservation.Studio.Name</strong> · @Model.LocalStart</p></div>
+        <a class="btn btn-outline-primary" asp-page="/MyReservations">予約を確認する</a>
+    </section>
+}

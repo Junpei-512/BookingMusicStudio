@@ -1,0 +1,51 @@
+@page
+@model BookingMusicStudio.Pages.MyReservationsModel
+@{
+    ViewData["Title"] = "マイ予約";
+}
+<div class="page-heading">
+    <p class="eyebrow">YOUR BOOKINGS</p>
+    <h1>マイ予約</h1>
+    <p>予約は利用開始5分前まで変更・取消できます。チェックインは開始15分前から開始10分後まで可能です。</p>
+</div>
+<div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+@if (Model.Reservations.Count == 0)
+{
+    <div class="empty-card"><span class="feature-icon">♫</span><h2>予約はまだありません</h2><p>空き状況から次の練習時間を見つけましょう。</p><a class="btn btn-primary" asp-page="/Reservations/Search">空きを探す</a></div>
+}
+else
+{
+    <div class="reservation-list">
+    @foreach (var item in Model.Reservations)
+    {
+        <article class="reservation-card">
+            <div class="reservation-card-main">
+                <div class="reservation-topline"><span class="status-pill @item.StatusClass">@item.StatusText</span><span class="muted-copy">予約番号 @item.Reservation.ReservationNo</span></div>
+                <h2>@item.Reservation.Studio.Name</h2>
+                <p class="reservation-date">@item.LocalDate</p>
+                <div class="reservation-meta"><span>@item.Reservation.DurationMinutes 分</span><span>@item.Reservation.Headcount 名</span><span>@item.Reservation.TotalAmount.ToString("N0") 円</span></div>
+            </div>
+            <div class="reservation-actions">
+                @if (item.CanModify)
+                {
+                    <a class="btn btn-outline-primary" asp-page="/Reservations/Edit" asp-route-id="@item.Reservation.Id">予約の変更</a>
+                }
+                @if (item.CanCheckIn)
+                {
+                    <form method="post" asp-page-handler="CheckIn">
+                        <input type="hidden" name="id" value="@item.Reservation.Id" />
+                        <button class="btn btn-primary" type="submit">チェックイン</button>
+                    </form>
+                }
+                @if (item.CanModify)
+                {
+                    <form method="post" asp-page-handler="Cancel" onsubmit="return confirm('この予約を取り消しますか？');">
+                        <input type="hidden" name="id" value="@item.Reservation.Id" />
+                        <button class="btn btn-outline-danger" type="submit">予約を取消</button>
+                    </form>
+                }
+            </div>
+        </article>
+    }
+    </div>
+}

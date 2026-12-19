@@ -1,0 +1,44 @@
+@page
+@model BookingMusicStudio.Pages.Reservations.SearchModel
+@{
+    ViewData["Title"] = "空き状況";
+}
+
+<div class="page-heading">
+    <p class="eyebrow">FIND A TIME</p>
+    <h1>空き状況</h1>
+    <p>日付と条件を選ぶと、30分ごとの空き状況を確認できます。</p>
+</div>
+<form method="get" class="filter-card">
+    <label class="field"><span>利用日</span><input type="date" name="date" value="@Model.Date.ToString("yyyy-MM-dd")" min="@Model.Today.ToString("yyyy-MM-dd")" max="@Model.LastDay.ToString("yyyy-MM-dd")" /></label>
+    <label class="field"><span>利用人数</span><select name="headcount"><option value="">指定なし</option>@for (var count = 1; count <= 10; count++){<option value="@count" selected="@(Model.Headcount == count)">@count 人</option>}</select></label>
+    <label class="check-field"><input type="checkbox" name="piano" value="true" checked="@Model.Piano" /><span>グランドピアノを使う</span></label>
+    <button class="btn btn-primary" type="submit">空きを検索</button>
+</form>
+
+<div class="availability-card">
+    <div class="table-scroll">
+        <table class="availability-table">
+            <thead><tr><th class="room-heading">スタジオ</th>@foreach (var slot in Model.Slots){<th>@slot</th>}</tr></thead>
+            <tbody>
+            @foreach (var room in Model.Rooms)
+            {
+                <tr>
+                    <th><strong>@room.Studio.Name</strong><small>最大 @room.Studio.Capacity 名@(room.Studio.HasGrandPiano ? " · ピアノ" : "")</small></th>
+                    @foreach (var slot in room.Availability)
+                    {
+                        <td>
+                        @if (slot.IsAvailable)
+                        {
+                            <a class="slot-open" asp-page="/Reservations/New" asp-route-studioId="@room.Studio.Id" asp-route-date="@Model.Date.ToString("yyyy-MM-dd")" asp-route-startTime="@slot.Time">○</a>
+                        }
+                        else { <span class="slot-busy">—</span> }
+                        </td>
+                    }
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+    <p class="legend"><span>○ 空き</span><span>— 予約あり / 対象外</span></p>
+</div>
