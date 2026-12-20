@@ -57,7 +57,7 @@ public sealed class ReservationService(
         if (command.Headcount < 1 || command.Headcount > studio.Capacity)
             throw new DomainException("CAPACITY_EXCEEDED", $"{studio.Name}は{studio.Capacity}人までご利用いただけます");
         if (command.UseGrandPiano && !studio.HasGrandPiano)
-            throw new DomainException("PIANO_NOT_AVAILABLE", "グランドピアノは3番・7番スタジオのみご利用いただけます");
+            throw new DomainException("PIANO_NOT_AVAILABLE", "グランドピアノは3番・7番スタジオのみご利用いただけます（3番はヤマハ、7番はカワイのピアノを置いています）");
         if (command.Note?.Length > 200)
             throw new DomainException("VALIDATION_ERROR", "備考は200文字以内で入力してください");
         if (command.PaymentMethod is not (PaymentMethod.Prepaid or PaymentMethod.Postpaid))

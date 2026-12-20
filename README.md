@@ -32,3 +32,4 @@ dotnet run
 予約枠の占有チェックと保存は SQLite の即時トランザクションでまとめています。複数サーバーへの水平スケールは想定していません。
 # BookingMusicStudio
 # BookingMusicStudio
+# BookingMusicStudio
